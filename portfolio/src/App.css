@@ -1,0 +1,274 @@
+.layout-container {
+    display: flex;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 100px;
+    gap: 50px;
+  }
+  
+  .side-header {
+    width: 45%;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 96px 0;
+  }
+  
+  .header-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+  
+  .name { font-size: 3rem; font-weight: 700; color: var(--white); }
+  .role { font-size: 1.25rem; color: var(--white); margin-top: 12px; }
+  .bio { margin-top: 16px; max-width: 320px; }
+  
+  /* Navigation Line Animation */
+  .main-nav { margin-top: 72px; display: flex; flex-direction: column; gap: 16px; }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--slate);
+    transition: all 0.2s ease;
+  }
+  
+  .line {
+    width: 32px;
+    height: 1px;
+    background-color: var(--slate);
+    transition: all 0.2s ease;
+  }
+  
+  .nav-link:hover { color: var(--white); }
+  .nav-link:hover .line { width: 64px; background-color: var(--white); }
+  
+  /* Main Content Area */
+  .main-content {
+    width: 55%;
+    padding: 96px 0;
+  }
+  
+  .section { margin-bottom: 140px; }
+  .highlight { color: var(--white); font-weight: 500; }
+  
+  /* Experience Card Layout */
+  .exp-card {
+    margin-top: -80px;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    transition: background 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+  }
+  
+  
+  .exp-card:hover {
+    background-color: rgba(30, 41, 59, 0.5);
+    box-shadow: inset 0 1px 0 0 rgba(148, 163, 184, 0.1);
+  }
+  
+  .period {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  
+  .card-title {
+    color: var(--white);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  
+  
+  .tag-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    background: var(--green-tint);
+    color: var(--green);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 9999px;
+  }
+  
+  /* Mobile Responsiveness */
+  @media (max-width: 1024px) {
+    .layout-container { flex-direction: column; padding: 0 24px; }
+    .side-header { width: 100%; position: relative; height: auto; padding-top: 48px; }
+    .main-content { width: 100%; padding-top: 48px; }
+    .main-nav { display: none; } /* Brittany's site hides nav on mobile */
+  }
+
+  .project-card {
+    display: grid;
+    grid-template-columns: 1fr 10fr;
+    gap: 20px;
+    padding: 24px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin-bottom: 12px;
+  }
+  
+  /* Hover effect for the whole card */
+  .project-card:hover {
+    background-color: rgba(30, 41, 59, 0.5);
+    box-shadow: inset 0 1px 0 0 rgba(148, 163, 184, 0.1);
+  }
+  
+  .project-title-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.project-title {
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease;
+}
+
+.arrow {
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+/* Hover effect like Brittany Chiang */
+.project-card:hover .project-title {
+  color: var(--green);
+}
+
+.project-card:hover .arrow {
+  transform: translate(4px, -4px);
+}
+
+  
+  .project-card:hover .project-thumbnail {
+    border-color: var(--slate);
+  }
+  
+  /* Title and Link Icon */
+  .project-title {
+    color: var(--white);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.3s ease;
+  }
+  
+  .link-icon {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+  }
+  
+  .project-card:hover .project-title {
+    color: var(--green);
+  }
+  
+  /* The "Brittany" Arrow nudge */
+  .project-card:hover .link-icon {
+    transform: translate(4px, -4px);
+  }
+  
+  .project-description {
+    font-size: 0.875rem;
+    margin-top: 8px;
+    color: var(--slate);
+    line-height: 1.5;
+  }
+  
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin-top: 16px;
+  }
+  
+  /* Responsive adjustment */
+  @media (max-width: 640px) {
+    .project-card {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .project-thumbnail {
+      width: 120px; /* Smaller image on mobile */
+    }
+  }
+  .highlight {
+    color: #d3d3e2; /* indigo */
+    font-weight: 600;
+  }
+  
+  #projects {
+    margin-top: -100px;   /* try -24px to -48px */
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  
+  .skills-group {
+    margin-bottom: 20px;
+  }
+  
+  .skills-heading {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+  
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+  }
+  
+  .skills-list li {
+    background: var(--green-tint);
+    color: var(--green);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 9999px;
+  }
+
+  #skills {
+    margin-top: -60px;   /* try -24px, -32px, or -48px */
+  }
+  
+.social-links {
+  margin-top: 20px;        /* move icons a little down */
+  display: flex;
+  gap: 16px;               /* space between icons */
+  justify-content: flex-start;
+  margin-left: 30px;      /* move icons a little left */
+}
+
+.social-links a {
+  color: inherit;
+}
