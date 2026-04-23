@@ -11,12 +11,7 @@ export default function ExperienceCard({ period, title, company, description, sk
               href={certificateLink}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                marginLeft: "6px",
-                fontSize: "1.1rem",
-                color: "var(--white)",
-                textDecoration: "none"
-              }}
+              className="certificate-link"
               aria-label="Certificate Link"
             >
               ↗

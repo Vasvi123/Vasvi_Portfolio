@@ -1,274 +1,312 @@
 .layout-container {
-    display: flex;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 100px;
-    gap: 50px;
-  }
-  
-  .side-header {
-    width: 45%;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    padding: 96px 0;
-  }
-  
-  .header-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-  }
-  
-  .name { font-size: 3rem; font-weight: 700; color: var(--white); }
-  .role { font-size: 1.25rem; color: var(--white); margin-top: 12px; }
-  .bio { margin-top: 16px; max-width: 320px; }
-  
-  /* Navigation Line Animation */
-  .main-nav { margin-top: 72px; display: flex; flex-direction: column; gap: 16px; }
-  .nav-link {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    text-decoration: none;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--slate);
-    transition: all 0.2s ease;
-  }
-  
-  .line {
-    width: 32px;
-    height: 1px;
-    background-color: var(--slate);
-    transition: all 0.2s ease;
-  }
-  
-  .nav-link:hover { color: var(--white); }
-  .nav-link:hover .line { width: 64px; background-color: var(--white); }
-  
-  /* Main Content Area */
-  .main-content {
-    width: 55%;
-    padding: 96px 0;
-  }
-  
-  .section { margin-bottom: 140px; }
-  .highlight { color: var(--white); font-weight: 500; }
-  
-  /* Experience Card Layout */
-  .exp-card {
-    margin-top: -80px;
-    display: flex;
-    flex-direction: column;
-    padding: 28px;
-    margin-bottom: 16px;
-    border-radius: 12px;
-    transition: background 0.3s ease, transform 0.2s ease;
-    cursor: pointer;
-  }
-  
-  
-  .exp-card:hover {
-    background-color: rgba(30, 41, 59, 0.5);
-    box-shadow: inset 0 1px 0 0 rgba(148, 163, 184, 0.1);
-  }
-  
-  .period {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--green);
-    letter-spacing: 0.05em;
-    margin-bottom: 6px;
-  }
-  
-  .card-title {
-    color: var(--white);
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-  
-  
-  .tag-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .tag {
-    background: var(--green-tint);
-    color: var(--green);
-    font-size: 0.75rem;
-    padding: 4px 12px;
-    border-radius: 9999px;
-  }
-  
-  /* Mobile Responsiveness */
-  @media (max-width: 1024px) {
-    .layout-container { flex-direction: column; padding: 0 24px; }
-    .side-header { width: 100%; position: relative; height: auto; padding-top: 48px; }
-    .main-content { width: 100%; padding-top: 48px; }
-    .main-nav { display: none; } /* Brittany's site hides nav on mobile */
-  }
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 0 4rem;
+  display: grid;
+  grid-template-columns: minmax(300px, 42%) 1fr;
+  gap: 3.5rem;
+}
 
-  .project-card {
-    display: grid;
-    grid-template-columns: 1fr 10fr;
-    gap: 20px;
-    padding: 24px;
-    text-decoration: none;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    margin-bottom: 12px;
-  }
-  
-  /* Hover effect for the whole card */
-  .project-card:hover {
-    background-color: rgba(30, 41, 59, 0.5);
-    box-shadow: inset 0 1px 0 0 rgba(148, 163, 184, 0.1);
-  }
-  
-  .project-title-link {
+.side-header {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 5.5rem 0 4rem;
+}
+
+.header-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.name {
+  font-size: clamp(2.5rem, 2.1rem + 1.4vw, 3.5rem);
+  line-height: 1.08;
+  color: var(--white);
+  letter-spacing: -0.03em;
+}
+
+.role {
+  margin-top: 0.85rem;
+  color: var(--light-slate);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  max-width: 34ch;
+}
+
+.bio {
+  margin-top: 1.2rem;
+  max-width: 38ch;
+}
+
+.main-nav {
+  margin-top: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.nav-link {
+  width: fit-content;
   text-decoration: none;
-  display: inline-block;
+  color: var(--slate);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  transition: color 0.24s ease;
+}
+
+.line {
+  width: 2rem;
+  height: 1px;
+  background-color: var(--slate);
+  transition: width 0.24s ease, background-color 0.24s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--white);
+}
+
+.nav-link:hover .line,
+.nav-link:focus-visible .line {
+  width: 3.25rem;
+  background-color: var(--green);
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.social-links a {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--light-slate);
+  background: rgba(15, 23, 42, 0.5);
+  transition: all 0.24s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  border-color: rgba(94, 234, 212, 0.6);
+  color: var(--green);
+  transform: translateY(-2px);
+}
+
+.main-content {
+  padding: 5.5rem 0 4.5rem;
+}
+
+.section {
+  margin-bottom: 5.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.section p + p {
+  margin-top: 1rem;
+}
+
+.section-title {
+  color: var(--white);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-bottom: 1.2rem;
+}
+
+.highlight {
+  color: var(--light-slate);
+  font-weight: 600;
+}
+
+.skills-group {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 14px;
+  background: linear-gradient(
+    150deg,
+    rgba(30, 41, 59, 0.45),
+    rgba(15, 23, 42, 0.55)
+  );
+}
+
+.skills-heading {
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.7rem;
+}
+
+.skills-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skills-list li,
+.tag {
+  border: 1px solid rgba(94, 234, 212, 0.26);
+  background: var(--green-tint);
+  color: var(--green);
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.32rem 0.72rem;
+}
+
+.exp-card,
+.project-card {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 16px;
+  background: linear-gradient(
+    150deg,
+    rgba(30, 41, 59, 0.5),
+    rgba(15, 23, 42, 0.62)
+  );
+  backdrop-filter: blur(4px);
+  transition: border-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.exp-card {
+  padding: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.exp-card:hover,
+.project-card:hover {
+  border-color: rgba(94, 234, 212, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
+}
+
+.period {
+  color: var(--green);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+}
+
+.card-title {
+  color: var(--white);
+  font-size: 1.02rem;
+  line-height: 1.35;
+  margin-bottom: 0.7rem;
+}
+
+.card-desc,
+.project-description {
+  color: var(--slate);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.certificate-link {
+  margin-left: 0.4rem;
+  text-decoration: none;
+  color: var(--light-slate);
+  font-size: 1rem;
+  display: inline-flex;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.certificate-link:hover,
+.certificate-link:focus-visible {
+  color: var(--green);
+  transform: translate(2px, -2px);
+}
+
+.tag-container,
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.95rem;
+  list-style: none;
+}
+
+.project-card {
+  padding: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.project-title-link {
+  text-decoration: none;
 }
 
 .project-title {
   color: var(--white);
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.02rem;
+  font-weight: 650;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: color 0.3s ease;
+  gap: 0.4rem;
+  transition: color 0.24s ease;
 }
 
 .arrow {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   transition: transform 0.2s ease;
 }
 
-/* Hover effect like Brittany Chiang */
 .project-card:hover .project-title {
   color: var(--green);
 }
 
 .project-card:hover .arrow {
-  transform: translate(4px, -4px);
+  transform: translate(3px, -3px);
 }
 
-  
-  .project-card:hover .project-thumbnail {
-    border-color: var(--slate);
-  }
-  
-  /* Title and Link Icon */
-  .project-title {
-    color: var(--white);
-    font-size: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    transition: color 0.3s ease;
-  }
-  
-  .link-icon {
-    width: 16px;
-    height: 16px;
-    transition: transform 0.2s ease;
-  }
-  
-  .project-card:hover .project-title {
-    color: var(--green);
-  }
-  
-  /* The "Brittany" Arrow nudge */
-  .project-card:hover .link-icon {
-    transform: translate(4px, -4px);
-  }
-  
-  .project-description {
-    font-size: 0.875rem;
-    margin-top: 8px;
-    color: var(--slate);
-    line-height: 1.5;
-  }
-  
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    margin-top: 16px;
-  }
-  
-  /* Responsive adjustment */
-  @media (max-width: 640px) {
-    .project-card {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    .project-thumbnail {
-      width: 120px; /* Smaller image on mobile */
-    }
-  }
-  .highlight {
-    color: #d3d3e2; /* indigo */
-    font-weight: 600;
-  }
-  
-  #projects {
-    margin-top: -100px;   /* try -24px to -48px */
+@media (max-width: 1024px) {
+  .layout-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 0 1.5rem;
   }
 
-  html {
-    scroll-behavior: smooth;
+  .side-header {
+    position: relative;
+    height: auto;
+    padding: 3.2rem 0 1.5rem;
   }
 
-  .section-title {
-    font-size: 1.25rem;
-    color: var(--white);
-    margin-bottom: 24px;
-  }
-  
-  .skills-group {
-    margin-bottom: 20px;
-  }
-  
-  .skills-heading {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--green);
-    margin-bottom: 8px;
-    letter-spacing: 0.05em;
-  }
-  
-  .skills-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    padding: 0;
-  }
-  
-  .skills-list li {
-    background: var(--green-tint);
-    color: var(--green);
-    font-size: 0.75rem;
-    padding: 4px 12px;
-    border-radius: 9999px;
+  .main-content {
+    padding-top: 1rem;
   }
 
-  #skills {
-    margin-top: -60px;   /* try -24px, -32px, or -48px */
+  .main-nav {
+    display: none;
   }
-  
-.social-links {
-  margin-top: 20px;        /* move icons a little down */
-  display: flex;
-  gap: 16px;               /* space between icons */
-  justify-content: flex-start;
-  margin-left: 30px;      /* move icons a little left */
 }
 
-.social-links a {
-  color: inherit;
+@media (max-width: 640px) {
+  .name {
+    font-size: 2.2rem;
+  }
+
+  .main-content {
+    padding-bottom: 3rem;
+  }
+
+  .section {
+    margin-bottom: 4.25rem;
+  }
 }

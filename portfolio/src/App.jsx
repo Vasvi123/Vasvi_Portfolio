@@ -77,6 +77,7 @@ function App() {
         {/* RIGHT COLUMN: Scrollable */}
         <main className="main-content">
           <section id="about" className="section">
+          <h3 className="section-title">About</h3>
           <p>
   I’m a <span className="highlight">third-year B.Tech Computer Science student</span> with a strong interest in 
   <span className="highlight"> software development</span> and 
@@ -165,6 +166,7 @@ function App() {
 </section>
 
           <section id="experience" className="section">
+          <h3 className="section-title">Experience</h3>
           <ExperienceCard 
             period="June 2025 - July 2025"
             title="Software Developer Intern"
@@ -179,6 +181,7 @@ function App() {
           </section>
 
           <section id="projects" className="section">
+                <h3 className="section-title">Projects</h3>
                 <ProjectCard 
                   title="NeuroVerse – Neurodiversity Support Platform"
                   description="An accessibility-focused platform for neurodivergent users with ADHD, SPD, Dyscalculia, and Alexithymia tools using voice APIs, flashcards, and journaling."

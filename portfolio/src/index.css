@@ -1,11 +1,11 @@
 :root {
-  --navy: #0f172a;
-  --light-navy: #1e293b;
-  --slate: #94a3b8;
-  --light-slate: #cbd5e1;
-  --white: #e2e8f0;
-  --green: #5eead4;
-  --green-tint: rgba(94, 234, 212, 0.1);
+  --navy: #050c1d;
+  --light-navy: #162238;
+  --slate: #93a4bc;
+  --light-slate: #d8e2f0;
+  --white: #f2f7ff;
+  --green: #67e8d3;
+  --green-tint: rgba(103, 232, 211, 0.12);
 }
 
 * {
@@ -19,24 +19,38 @@ html {
 }
 
 body {
-  background-color: var(--navy);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(37, 99, 235, 0.18), transparent 38%),
+    radial-gradient(circle at 80% 0%, rgba(15, 118, 110, 0.12), transparent 30%),
+    var(--navy);
   color: var(--slate);
   font-family: 'Inter', sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
 
 /* Spotlight Effect Layer */
 .spotlight {
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: 0;
   pointer-events: none;
   background: radial-gradient(
     600px circle at var(--x) var(--y),
-    rgba(29, 78, 216, 0.15),
+    rgba(56, 189, 248, 0.12),
     transparent 80%
   );
+}
+
+.app-wrapper {
+  position: relative;
+  isolation: isolate;
+}
+
+.layout-container {
+  position: relative;
+  z-index: 1;
 }
 
 /* Scrollbar styling to match the vibe */
